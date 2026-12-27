@@ -19,6 +19,14 @@ public class SuperStructureConstants {
   public static final double DIAMETER_WHEEL_DOWN_METERS = 0.01016;
   public static final double SHOOTER_OFFSET_METERS = 0.254;
 
+  // Fronteira entre mirar no Hub e fazer Feed, em metros a partir da parede da propria alianca
+  // (vale
+  // para as duas). Fica antes do centro do Hub (x = 4.625), com folga entre entrar e sair para o
+  // alvo
+  // nao trocar a cada ciclo com o robo parado na linha.
+  public static final double HUB_MODE_ENTER_X_METERS = 4.35;
+  public static final double HUB_MODE_EXIT_X_METERS = 4.50;
+
   public static final double CONVEYOR_REVERSE_TIME = 1;
   public static final double CONVEYOR_MIN_VELOCITY = 20;
   public static final double MAX_TIME_LOCKED = 0.25;

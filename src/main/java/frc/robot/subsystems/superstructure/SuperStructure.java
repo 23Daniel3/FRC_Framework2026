@@ -35,6 +35,9 @@ public class SuperStructure extends SuperStructureBase<RobotRequest, RobotState>
 
   private final AllianceManager allianceManager = AllianceManager.getInstance();
 
+  // Comeca em true: o robo inicia a partida dentro da propria zona.
+  private boolean hubMode = true;
+
   public SuperStructure(Conveyor conveyor, Drivetrain drivetrain, Intake intake, Shooter shooter) {
     // A base guarda o request do robo e a FSM geral ("Subsystems/SuperStructure/RobotState").
     super("Subsystems/SuperStructure", RobotState.class, RobotState.IDLE, RobotRequest.IDLE);
@@ -59,6 +62,7 @@ public class SuperStructure extends SuperStructureBase<RobotRequest, RobotState>
     Pose2d pose = drivetrain.getPose();
     ChassisSpeeds speeds = drivetrain.getRobotVelocity();
     shooterCalculator.update(pose, speeds);
+    updateHubMode(pose);
 
     // Alimenta o shooter continuamente com o RPM calculado pelo SOTM.
     shooter.setVelocity(RPM.of(3000));
@@ -259,9 +263,14 @@ public class SuperStructure extends SuperStructureBase<RobotRequest, RobotState>
     generalFsm.validateComplete();
   }
 
+  private void updateHubMode(Pose2d pose) {
+    double fromWall =
+        allianceManager.isBlue() ? pose.getX() : FieldConstants.fieldLength - pose.getX();
+    hubMode = ShootingGates.isHubMode(fromWall, hubMode);
+  }
+
   private boolean isInAllianceZone() {
-    return allianceManager.isInAllianceZone(
-        FieldConstants.Zones.getGeneralZone(drivetrain.getPose().getTranslation()));
+    return hubMode;
   }
 
   private void log() {
