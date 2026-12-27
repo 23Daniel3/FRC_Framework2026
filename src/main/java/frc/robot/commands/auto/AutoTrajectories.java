@@ -2,8 +2,6 @@ package frc.robot.commands.auto;
 
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.game.FieldConstants;
@@ -11,6 +9,7 @@ import frc.robot.commands.drivetrain.align.AimHub;
 import frc.robot.commands.factories.SuperStructureCommands;
 import frc.robot.subsystems.drivetrain.Drivetrain;
 import frc.robot.subsystems.superstructure.SuperStructure;
+import org.ciprix.util.AllianceSelector;
 import org.ciprix.util.AutoEngine;
 
 public class AutoTrajectories {
@@ -89,8 +88,8 @@ public class AutoTrajectories {
   private Command resetPoseStep(StartPosition side) {
     return Commands.runOnce(
         () -> {
-          // Safe fallback to Blue if FMS/DriverStation is missing
-          boolean red = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
+          // Same source as PathPlanner flipping: DriverStation, else the dashboard selector
+          boolean red = AllianceSelector.getInstance().shouldFlip();
 
           Pose2d pose =
               switch (side) {

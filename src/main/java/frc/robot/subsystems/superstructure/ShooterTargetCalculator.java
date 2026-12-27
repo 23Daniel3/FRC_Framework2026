@@ -27,7 +27,7 @@ public class ShooterTargetCalculator {
   private final ShotOnTheMoveCalculator hubCalculator;
   private final ShotOnTheMoveCalculator feedCalculator;
 
-  private final LoggedTunableNumber aimScalar = new LoggedTunableNumber("SOTM/AimScalar", -0.8);
+  private final LoggedTunableNumber aimScalar = new LoggedTunableNumber("SOTM/AimScalar", 0.8);
   private final LoggedTunableNumber rpmScalar = new LoggedTunableNumber("SOTM/RPMScalar", 0.13);
   private final LoggedTunableNumber shooterEfficiency =
       new LoggedTunableNumber("SOTM/ShooterEfficiency", 1.2);
